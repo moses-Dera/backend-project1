@@ -1,0 +1,60 @@
+Python 
+PHP - laravel 
+Nodejs (Javascript)
+Java 
+C++ 
+Ruby 
+Rust 
+Go 
+
+
+HTTP METHODS 
+GET
+POST 
+PUT 
+DELETE 
+PATCH
+
+
+CRUD operation 
+CREATE - POST = sending a data into the database
+READ - GET = fetching data from the database 
+UPDATE - PUT/PATCH = Update or replace a data in the database (patch is to partially update a data. e.g., update only the email of a user)
+DELETE = delete a data
+
+HTTP status codes 
+1** 
+2**
+3** 
+4** 
+5**
+
+
+Database 
+    Relational / SQL database - Used to store data in a structured format(rows & columns) e.g., SQLite, MySQL, PostgreSQL, Supabase etc 
+    Non-Relational / No-SQL database - stores data in a flexible format (documents & collection); 
+
+MVC 
+Model - The structure of the database. Used to pass & retrive data from the database. 
+Views - What the user sees 
+Controller - The logic that connects the front end to the backend. It takes the request and sends back the necessary response. 
+Routes- 
+
+
+Authentication & Authorization 
+
+
+
+
+
+
+
+
+Role-Based Authorization 
+JWT 
+Sending Mails 
+Uploading Image 
+cookies
+reset and forgot password
+
+atlas 

@@ -1,0 +1,140 @@
+import User from "../models/user.js";
+import bcrypt from "bcryptjs";
+import jwt from 'jsonwebtoken';
+import nodemailer from 'nodemailer'
+
+const addUser = async (req,res)=>{
+    try {
+        let {firstName, lastName, email, password} = req.body; 
+
+        if (!firstName || !lastName || !email || !password) {
+            return res.status(400).json({message:"All fields are required"})
+        }
+
+        let checkEmail = await User.findOne({email});
+
+        if (checkEmail) {
+            return res.status(400).json({message:"user already exists, please login"})
+        }
+
+        let hashedPassword = await bcrypt.hash(password,10);
+
+        let user = await User.create({
+            firstName,
+            lastName,
+            email,
+            password: hashedPassword
+        })
+
+
+        let transporter = nodemailer.createTransport({
+            host: 'smtp.gmail.com',
+            port: 587, // use 587 for TLS
+            secure: false, // true for 465, false for 587
+            auth: {
+                user: process.env.EMAIL_USER,
+                pass: process.env.EMAIL_PASS,
+            },
+        })
+
+        let emailText = `
+            <div>
+                <h1 style="text-align:center">Good to have you onboard</h1>
+                <p>We love to have you on-board Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero enim aspernatur voluptate! Eveniet, in adipisci tenetur aspernatur et iusto voluptate!</p>
+                <p>MosesBlog Team.</p>
+            </div>
+        `
+
+        await transporter.sendMail({
+            from: `"No Reply" <${process.env.EMAIL_USER}>`,
+            to:email,
+            subject:"Welcome to MosesBlog",
+            html:emailText
+        });
+
+        res.status(201).json({message:"Sign up successful"})
+
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({message:"Internal server error"})
+    }
+}
+
+const login = async (req,res)=>{
+    try {
+        let {email, password} = req.body;
+        
+        let checkUser = await User.findOne({email});
+
+        if (!checkUser) {
+            return res.status(400).json({message:"user does not exists"})
+        }
+
+        let checkPassword = await bcrypt.compare(password, checkUser.password);
+
+        if (!checkPassword) {
+            return res.status(400).json({message:"Incorrect Password"})
+        }
+
+        let token = jwt.sign({id:checkUser._id, role: checkUser.role}, process.env.SECRET_KEY, {expiresIn:"1hr"});
+
+        res.cookie('token',token,{
+            httpOnly: true, 
+            secure: process.env.NODE_ENV === "production",
+            sameSite : 'strict',
+            expires: new Date(Date.now() + 60 * 60 * 1000)
+        })
+
+        res.status(200).json({message:"Login successful!"})
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({message:"Internal server error"})
+    }
+}
+
+const delUser = async(req,res)=>{
+    try {
+        let {id} = req.params;
+
+        let user = await User.findByIdAndDelete(id);
+
+        if (!user) {
+            return res.status(404).json({message:"User not found"})
+        }
+
+        res.status(200).json({message:"user deleted successfully"})
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({message:"Internal server error"})
+    }
+}
+
+const  getAllUser = async (req,res)=>{
+  try {
+
+     const users = await User.find()
+
+    if(!users || users.length == 0) {
+      return res.status(404).json({messaage:"no user found"})
+    }
+    //  res.status(200).json(users);
+    res.status(200).json({
+      message:"all user delivered successfully",
+      users
+    })
+  }catch(error){
+    console.log(error)
+    res.status(500).json({message:"internal server errror"})
+  }
+
+}
+
+
+export {
+    addUser,
+    delUser,
+    login,
+    getAllUser
+}
