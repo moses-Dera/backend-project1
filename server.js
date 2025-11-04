@@ -18,7 +18,7 @@ app.use(e.urlencoded({extended:true}))
 app.use(cookieParser())
 
 app.use(cors({
-    origin:"http://localhost:5173"
+    origin:"http://localhost:5174"
 }))
 
 mongoose.connect(process.env.MONGODB_URI)
