@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 import nodemailer from 'nodemailer'
 
+
 const addUser = async (req,res)=>{
     try {
         let {firstName, lastName, email, password} = req.body; 
@@ -82,7 +83,7 @@ const login = async (req,res)=>{
         res.cookie('token',token,{
             httpOnly: true, 
             secure: process.env.NODE_ENV === "production",
-            sameSite : 'strict',
+            sameSite : 'lax',
             expires: new Date(Date.now() + 60 * 60 * 1000)
         })
 
@@ -120,6 +121,7 @@ const  getAllUser = async (req,res)=>{
       return res.status(404).json({messaage:"no user found"})
     }
     //  res.status(200).json(users);
+    
     res.status(200).json({
       message:"all user delivered successfully",
       users

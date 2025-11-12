@@ -10,7 +10,8 @@ const addPost = async (req,res)=>{
         let post = await Post.create({
             heading,
             snippet,
-            content
+            content, 
+            author: req.user.id
         })
         res.status(201).json({message:"posted  successfully",
            posts : post

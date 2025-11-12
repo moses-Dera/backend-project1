@@ -14,7 +14,10 @@ const postSchema = new schema ({
         type:String,
         require:true
     },
-
+    author:{
+        type : mongoose.Types.ObjectId,
+        ref:"user"
+    }
 },{timestamps:true});
 
 

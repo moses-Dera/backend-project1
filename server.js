@@ -13,13 +13,15 @@ config()
 const port = process.env.PORT || 3600;
 // add post, delete post, get all post,get one post, update post.
 
+
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials: true
+}))
+
 app.use(e.json())
 app.use(e.urlencoded({extended:true}))
 app.use(cookieParser())
-
-app.use(cors({
-    origin:"http://localhost:5174"
-}))
 
 mongoose.connect(process.env.MONGODB_URI)
     .then(()=>{
@@ -35,3 +37,4 @@ app.use('/api/user',userRoutes)
 app.use('/api/comment', commentRoutes)
 
 app.use('/api/post', postRoutes)
+// app.use(cookieParser());

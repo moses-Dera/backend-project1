@@ -7,8 +7,7 @@ router.post('/', addUser)
 
 router.post('/login',login)
 
-// router.delete('/:id',authorize(["admin"]), delUser)
-router.delete('/:id', delUser)
+router.delete('/:id',authorize(["admin"]), delUser)
 
 router.get('/allusers', getAllUser)
 
