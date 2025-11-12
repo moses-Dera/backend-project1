@@ -4,9 +4,9 @@ import authorize from "../middlewares/authorize.js";
 
 const router = e.Router();
 
-router.post("/",authorize ,addPost);
+router.post("/",authorize(["admin","user"]) ,addPost);
 
-router.delete("/:id",authorize, delPost);
+router.delete("/:id",authorize(["admin"]), delPost);
 
 router.get("/", getAllPost);
 

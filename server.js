@@ -37,4 +37,6 @@ app.use('/api/user',userRoutes)
 app.use('/api/comment', commentRoutes)
 
 app.use('/api/post', postRoutes)
-// app.use(cookieParser());
+
+app.use(cookieParser());
+

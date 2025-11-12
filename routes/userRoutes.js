@@ -1,5 +1,5 @@
 import e from "express";
-import { addUser, delUser, getAllUser, login } from "../controllers/userController.js";
+import { addUser, delUser, editUser, getAllUser, login } from "../controllers/userController.js";
 import authorize from "../middlewares/authorize.js";
 const router = e.Router();
 
@@ -10,5 +10,7 @@ router.post('/login',login)
 router.delete('/:id',authorize(["admin"]), delUser)
 
 router.get('/allusers', getAllUser)
+
+router.put('/:id', authorize(["admin"]), editUser)
 
 export default router

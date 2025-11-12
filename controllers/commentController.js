@@ -9,7 +9,8 @@ const addComment = async (req,res)=>{
         }
 
         let comment = await Comment.create({
-            text
+            text, 
+             author: req.user.id
         })
         res.status(201).json({message:"comment  successfully"})
     } catch (error) {

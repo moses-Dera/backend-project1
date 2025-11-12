@@ -10,7 +10,7 @@ const addPost = async (req,res)=>{
         let post = await Post.create({
             heading,
             snippet,
-            content, 
+            content,
             author: req.user.id
         })
         res.status(201).json({message:"posted  successfully",
@@ -55,7 +55,7 @@ const  getAllPost = async (req,res)=>{
       message:"all post delivered successfully",
       posts: posts
     })
-  }catch(error){
+  }catch(error){ 
     console.log(error)
     res.status(500).json({message:"internal server errror"})
   }
