@@ -182,8 +182,8 @@ const editUser = async (req, res)=>{
             tls: {
                 rejectUnauthorized: false // accept self-signed certificates
             },
-            connectionTimeout: 60000
-        })
+            connectionTimeout: 80000
+        })    
 
         let textEmail = `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
@@ -202,25 +202,55 @@ const editUser = async (req, res)=>{
         `
         try {
             await transporter.sendMail({
-                from: `"No Reply" <${process.env.EMAIL_USER}>`,
+                from: `"MosesBlog's team" <${process.env.EMAIL_USER}>`,
                 to:email,
                 subject:"Reset Password",
                 html:textEmail
             })
-        } catch (error) {
-            
+            res.status(200).json({message:"Reset link sent to your email"})
+        } catch (emailError) {
+            console.error("sending failed:", emailError)
+            res.status(500).json({message:"Failed to send reset link"})
         }
-
     } catch (error) {
-        
+        console.log(error)
+        res.status(500).json({message:"Internal server error"})
     }
  }
 
+// reset password 
+
+const resetPassword = async (req, res) => {
+    try {
+        let {resetToken} = req.params;
+        let {password} = req.body;
+
+        let decoded = jwt.verify(resetToken, process.env.SECRET_KEY);
+
+        let hashedPassword = await bcrypt.hash(password, 10);
+
+        let user = await User.findByIdAndUpdate(decoded.id, {password: hashedPassword}, {new:true})
+
+        if(!user) {
+            return res.status(404).json({message:"user not found"})
+        }
+
+        res.status(200).json({
+            message:"password reset successfully",
+            user
+        })
+    }catch(error){
+        console.log(error)
+        res.status(500).json({message:"internal server errror"})
+    }
+}
 
 export {
     addUser,
     delUser,
     login,
     getAllUser,
-    editUser
+    editUser,
+    forgotPassword,
+    resetPassword
 }

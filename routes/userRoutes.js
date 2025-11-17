@@ -1,5 +1,5 @@
 import e from "express";
-import { addUser, delUser, editUser, getAllUser, login } from "../controllers/userController.js";
+import { addUser, delUser, editUser, getAllUser, login , forgotPassword, resetPassword} from "../controllers/userController.js";
 import authorize from "../middlewares/authorize.js";
 const router = e.Router();
 
@@ -13,4 +13,8 @@ router.get('/allusers', getAllUser)
 
 router.put('/:id', authorize(["admin"]), editUser)
 
-export default router
+router.post('/forgot-password', forgotPassword)
+
+router.post('/reset-password/:resetToken', resetPassword)
+
+export default router   
